@@ -56,3 +56,11 @@ export function loadBookings(): Booking[] {
 
   return parsedBookings;
 }
+
+export function saveBookings(bookings: Booking[]): void {
+  if (!bookings.every(isBooking)) {
+    throw new Error('Нельзя сохранить записи неверного формата');
+  }
+
+  window.localStorage.setItem(STORAGE_KEY, JSON.stringify(bookings));
+}
