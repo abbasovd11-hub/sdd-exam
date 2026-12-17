@@ -1,0 +1,335 @@
+.time-page {
+  min-height: 100vh;
+  padding: 0 24px 64px;
+  background: #f5f7f3;
+  color: #17251f;
+}
+
+.time-page__container {
+  width: min(100%, 1120px);
+  margin: 0 auto;
+}
+
+.time-page__header {
+  display: flex;
+  min-height: 82px;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid #e1e8e0;
+}
+
+.time-page__back {
+  color: #3a7450;
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.time-page__back span {
+  margin-right: 7px;
+  font-size: 18px;
+}
+
+.time-page__step,
+.time-page__eyebrow,
+.time-summary__eyebrow {
+  color: #5a8b67;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.13em;
+}
+
+.time-page__intro {
+  padding: 56px 0 34px;
+}
+
+.time-page__eyebrow,
+.time-summary__eyebrow {
+  margin: 0 0 10px;
+}
+
+.time-page__intro h1,
+.time-page__notice h1 {
+  margin: 0;
+  font-size: clamp(30px, 5vw, 44px);
+  font-weight: 800;
+  letter-spacing: -0.045em;
+  line-height: 1.15;
+}
+
+.time-page__intro > p:last-child {
+  margin: 13px 0 0;
+  color: #6b7770;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.time-page__layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(280px, 0.8fr);
+  align-items: start;
+  gap: 24px;
+}
+
+.time-picker,
+.time-summary,
+.time-page__notice {
+  border: 1px solid #e2e8e0;
+  border-radius: 20px;
+  background: #fff;
+  box-shadow: 0 12px 36px rgb(26 53 38 / 4%);
+}
+
+.time-picker {
+  padding: 27px;
+}
+
+.time-picker__date {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  color: #293a30;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.time-picker__date input {
+  max-width: 190px;
+  min-height: 42px;
+  padding: 7px 10px;
+  border: 1px solid #dfe7df;
+  border-radius: 10px;
+  background: #fff;
+  color: #293a30;
+  font: inherit;
+}
+
+.time-picker__slots-heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 31px 0 16px;
+}
+
+.time-picker__slots-heading h2,
+.time-summary h2 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 800;
+}
+
+.time-picker__slots-heading p {
+  margin: 6px 0 0;
+  color: #78827b;
+  font-size: 13px;
+  text-transform: capitalize;
+}
+
+.time-picker__hours {
+  color: #7a857d;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.time-slots {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.time-slot {
+  display: flex;
+  min-height: 62px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  border: 1px solid #e1e8e0;
+  border-radius: 12px;
+  background: #fff;
+  color: #293a30;
+  cursor: pointer;
+  transition: border-color 150ms ease, background 150ms ease, color 150ms ease;
+}
+
+.time-slot:hover {
+  border-color: #75a180;
+  background: #f7fbf6;
+}
+
+.time-slot--selected {
+  border-color: #39744e;
+  background: #edf6ed;
+  box-shadow: inset 0 0 0 1px #39744e;
+  color: #245c3a;
+}
+
+.time-slot span {
+  font-size: 15px;
+  font-weight: 800;
+}
+
+.time-slot small {
+  color: #768178;
+  font-size: 11px;
+}
+
+.time-picker__empty {
+  margin: 0;
+  padding: 22px;
+  border: 1px dashed #d9e3d9;
+  border-radius: 12px;
+  color: #6e7a71;
+  font-size: 13px;
+  line-height: 1.6;
+  text-align: center;
+}
+
+.time-picker__box-note {
+  margin: 18px 0 0;
+  color: #78827b;
+  font-size: 12px;
+}
+
+.time-picker__message {
+  margin: 16px 0 0;
+  color: #a13d32;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.time-summary {
+  position: sticky;
+  top: 24px;
+  padding: 25px;
+}
+
+.time-summary h2 {
+  margin-bottom: 18px;
+}
+
+.time-summary__details {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  margin: 0;
+}
+
+.time-summary__details div {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.time-summary__details dt {
+  color: #78827b;
+  font-size: 13px;
+}
+
+.time-summary__details dd {
+  margin: 0;
+  color: #293a30;
+  font-size: 13px;
+  font-weight: 700;
+  text-align: right;
+  text-transform: capitalize;
+}
+
+.time-page__button {
+  display: inline-flex;
+  min-height: 46px;
+  align-items: center;
+  justify-content: center;
+  margin-top: 21px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: 12px;
+  background: #245c3a;
+  color: #fff;
+  cursor: pointer;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background 150ms ease, opacity 150ms ease;
+}
+
+.time-page__button:hover:not(:disabled) {
+  background: #19492d;
+}
+
+.time-page__button:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+
+.time-page__button--full {
+  width: 100%;
+}
+
+.time-page__notice {
+  width: min(100%, 560px);
+  margin: 12vh auto 0;
+  padding: 35px;
+}
+
+.time-page__notice p {
+  color: #6b7770;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+@media (max-width: 760px) {
+  .time-page {
+    padding: 0 17px 40px;
+  }
+
+  .time-page__intro {
+    padding: 43px 0 27px;
+  }
+
+  .time-page__layout {
+    grid-template-columns: 1fr;
+  }
+
+  .time-summary {
+    position: static;
+  }
+}
+
+@media (max-width: 520px) {
+  .time-picker {
+    padding: 20px 16px;
+  }
+
+  .time-picker__date {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .time-picker__date input {
+    width: 100%;
+    max-width: none;
+  }
+
+  .time-picker__slots-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .time-slots {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .time-slot {
+    min-height: 58px;
+  }
+
+  .time-summary {
+    padding: 21px;
+  }
+}

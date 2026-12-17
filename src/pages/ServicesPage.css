@@ -369,6 +369,25 @@ input {
   line-height: 1.6;
 }
 
+.price-summary__continue {
+  display: flex;
+  min-height: 46px;
+  align-items: center;
+  justify-content: center;
+  margin-top: 18px;
+  border-radius: 12px;
+  background: #245c3a;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background 150ms ease;
+}
+
+.price-summary__continue:hover {
+  background: #19492d;
+}
+
 .phone-only-notice {
   display: flex;
   align-items: flex-start;

@@ -1,5 +1,6 @@
 import { useState } from 'react';
-import servicesData from '../data/services.json';
+import { Link } from 'react-router-dom';
+import { carClasses, serviceCatalog } from '../data/serviceCatalog';
 import {
   calculateServiceDuration,
   calculateServicePrice,
@@ -7,75 +8,16 @@ import {
 import type { CarClass } from '../types/vehicle';
 import type {
   Service,
-  ServiceCatalog,
-  WaxOption,
 } from '../types/service';
 import './ServicesPage.css';
 
-const carClasses: CarClass[] = ['легковая', 'кроссовер', 'минивэн'];
-const serviceIds = new Set<string>(['express', 'complex', 'dry-cleaning']);
-const serviceNames = new Set<string>(['экспресс', 'комплекс', 'химчистка']);
-
-function isRecord(value: unknown): value is Record<string, unknown> {
-  return typeof value === 'object' && value !== null;
-}
-
-function isService(value: unknown): value is Service {
-  return (
-    isRecord(value) &&
-    typeof value.id === 'string' &&
-    serviceIds.has(value.id) &&
-    typeof value.name === 'string' &&
-    serviceNames.has(value.name) &&
-    typeof value.durationMinutes === 'number' &&
-    typeof value.basePrice === 'number' &&
-    typeof value.onlineBookingAvailable === 'boolean'
-  );
-}
-
-function isWaxOption(value: unknown): value is WaxOption {
-  return (
-    isRecord(value) &&
-    typeof value.additionalPrice === 'number' &&
-    typeof value.additionalDurationMinutes === 'number'
-  );
-}
-
-function isServiceCatalog(value: unknown): value is ServiceCatalog {
-  if (
-    !isRecord(value) ||
-    !Array.isArray(value.services) ||
-    !value.services.every(isService) ||
-    !isWaxOption(value.wax)
-  ) {
-    return false;
-  }
-
-  const multipliers = value.carClassPriceMultipliers;
-
-  if (!isRecord(multipliers)) {
-    return false;
-  }
-
-  return carClasses.every(
-    (carClass) => typeof multipliers[carClass] === 'number',
-  );
-}
-
-const catalogValue: unknown = servicesData;
-
-if (!isServiceCatalog(catalogValue)) {
-  throw new Error('Каталог услуг содержит данные неверного формата');
-}
-
-const catalog = catalogValue;
-const onlineServices = catalog.services.filter(
+const onlineServices = serviceCatalog.services.filter(
   (service) => service.onlineBookingAvailable,
 );
 const defaultService = onlineServices.find(
   (service) => service.id === 'express',
 );
-const phoneOnlyService = catalog.services.find(
+const phoneOnlyService = serviceCatalog.services.find(
   (service) => service.id === 'dry-cleaning',
 );
 
@@ -107,14 +49,19 @@ export default function ServicesPage() {
   const serviceDuration = calculateServiceDuration(
     selectedService,
     waxSelected,
-    catalog.wax,
+    serviceCatalog.wax,
   );
   const servicePrice = calculateServicePrice(
     selectedService,
     selectedCarClass,
     waxSelected,
-    catalog,
+    serviceCatalog,
   );
+  const timeSelection = new URLSearchParams({
+    serviceId: selectedService.id,
+    carClass: selectedCarClass,
+    wax: String(waxSelected),
+  });
 
   return (
     <main className="services-page">
@@ -247,13 +194,20 @@ export default function ServicesPage() {
             <p className="price-summary__hint">
               Итоговая стоимость зависит от выбранного класса машины и опции.
             </p>
+            <Link
+              className="price-summary__continue"
+              to={`/time?${timeSelection.toString()}`}
+            >
+              Выбрать время
+            </Link>
           </aside>
         </div>
 
         <aside className="phone-only-notice" aria-label="Химчистка по телефону">
           <span className="phone-only-notice__icon" aria-hidden="true">i</span>
           <p>
-            <strong>Химчистка</strong> — {requiredPhoneOnlyService.durationMinutes} мин,{' '}
+            <strong>Химчистка</strong> —{' '}
+            {requiredPhoneOnlyService.durationMinutes} мин,{' '}
             {formatPrice(requiredPhoneOnlyService.basePrice)}. Онлайн-запись недоступна —
             услуга оформляется только по телефону.
           </p>
