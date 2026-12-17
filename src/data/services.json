@@ -1,0 +1,34 @@
+{
+  "services": [
+    {
+      "id": "express",
+      "name": "экспресс",
+      "durationMinutes": 20,
+      "basePrice": 3000,
+      "onlineBookingAvailable": true
+    },
+    {
+      "id": "complex",
+      "name": "комплекс",
+      "durationMinutes": 60,
+      "basePrice": 9000,
+      "onlineBookingAvailable": true
+    },
+    {
+      "id": "dry-cleaning",
+      "name": "химчистка",
+      "durationMinutes": 120,
+      "basePrice": 25000,
+      "onlineBookingAvailable": false
+    }
+  ],
+  "wax": {
+    "additionalPrice": 2000,
+    "additionalDurationMinutes": 15
+  },
+  "carClassPriceMultipliers": {
+    "легковая": 1,
+    "кроссовер": 1.2,
+    "минивэн": 1.5
+  }
+}
