@@ -27,6 +27,7 @@ function isBooking(value: unknown): value is Booking {
     carClasses.has(value.carClass) &&
     typeof value.wax === 'boolean' &&
     typeof value.startsAt === 'string' &&
+    !Number.isNaN(new Date(value.startsAt).getTime()) &&
     typeof value.box === 'string' &&
     boxes.has(value.box) &&
     typeof value.customerName === 'string' &&

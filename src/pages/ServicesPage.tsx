@@ -71,9 +71,17 @@ export default function ServicesPage() {
             <span className="page-header__mark" aria-hidden="true">А</span>
             <span>Автомойка</span>
           </a>
-          <span className="page-header__availability">
-            Онлайн-запись открыта
-          </span>
+          <div className="page-header__actions">
+            <Link className="page-header__bookings" to="/bookings">
+              Мои записи
+            </Link>
+            <Link className="page-header__washer" to="/washer">
+              Режим мойщика
+            </Link>
+            <span className="page-header__availability">
+              Онлайн-запись открыта
+            </span>
+          </div>
         </header>
 
         <section className="intro" aria-labelledby="page-title">

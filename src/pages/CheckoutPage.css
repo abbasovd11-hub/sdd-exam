@@ -236,6 +236,20 @@
   margin-bottom: 24px;
 }
 
+.checkout-confirmation__actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.checkout-confirmation__bookings {
+  color: #3a7450;
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
 .checkout-confirmation .checkout-summary__details {
   padding-top: 20px;
   border-top: 1px solid #edf0ec;

@@ -1,6 +1,10 @@
 import { useState } from 'react';
 import type { FormEvent } from 'react';
-import { useLocation, useSearchParams } from 'react-router-dom';
+import {
+  Link,
+  useLocation,
+  useSearchParams,
+} from 'react-router-dom';
 import { loadBookings, saveBookings } from '../data/bookingStorage';
 import { serviceCatalog } from '../data/serviceCatalog';
 import {
@@ -255,9 +259,17 @@ export default function CheckoutPage() {
                 <dd>{formatPrice(savedBooking.price)}</dd>
               </div>
             </dl>
-            <a className="checkout-button" href="/">
-              На главную
-            </a>
+            <div className="checkout-confirmation__actions">
+              <Link className="checkout-button" to="/">
+                На главную
+              </Link>
+              <Link
+                className="checkout-confirmation__bookings"
+                to="/bookings"
+              >
+                Мои записи
+              </Link>
+            </div>
           </section>
         </div>
       </main>

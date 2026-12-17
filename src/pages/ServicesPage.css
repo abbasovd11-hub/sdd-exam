@@ -69,6 +69,33 @@ input {
   font-weight: 700;
 }
 
+.page-header__actions {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.page-header__bookings {
+  color: #3a7450;
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.page-header__washer {
+  padding: 8px 11px;
+  border-radius: 10px;
+  background: #245c3a;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.page-header__washer:hover {
+  background: #19492d;
+}
+
 .intro {
   max-width: 660px;
   padding: 62px 0 38px;
@@ -450,6 +477,19 @@ input {
 
   .page-header__availability {
     padding: 7px 10px;
+    font-size: 10px;
+  }
+
+  .page-header__actions {
+    gap: 8px;
+  }
+
+  .page-header__bookings {
+    font-size: 11px;
+  }
+
+  .page-header__washer {
+    padding: 7px 9px;
     font-size: 10px;
   }
 

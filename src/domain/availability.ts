@@ -142,17 +142,16 @@ export function generateAvailableSlots({
 
     const availableBoxes: Box[] =
       startsAt.getDay() === 2 ? ['Бокс 1'] : ['Бокс 1', 'Бокс 2'];
-    const box = availableBoxes.find(
-      (candidateBox) =>
-        !activeBookingIntervals.some(
-          (interval) =>
-            interval.box === candidateBox &&
-            overlaps(startsAtTimestamp, endsAtTimestamp, interval),
-        ),
-    );
+    for (const box of availableBoxes) {
+      const isBoxAvailable = !activeBookingIntervals.some(
+        (interval) =>
+          interval.box === box &&
+          overlaps(startsAtTimestamp, endsAtTimestamp, interval),
+      );
 
-    if (box) {
-      slots.push({ startsAt, box });
+      if (isBoxAvailable) {
+        slots.push({ startsAt, box });
+      }
     }
   }
 

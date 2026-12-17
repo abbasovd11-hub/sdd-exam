@@ -14,7 +14,7 @@ import {
   generateAvailableSlots,
   type AvailableSlot,
 } from '../domain/availability';
-import type { Booking } from '../types/booking';
+import type { Booking, Box } from '../types/booking';
 import type { CarClass } from '../types/vehicle';
 import type { Service } from '../types/service';
 import './TimeSelectionPage.css';
@@ -112,6 +112,7 @@ export default function TimeSelectionPage() {
   );
   const [bookings, setBookings] = useState<Booking[]>(() => loadBookings());
   const [selectedStart, setSelectedStart] = useState<string | null>(null);
+  const [selectedBox, setSelectedBox] = useState<Box | null>(null);
   const [slotMessage, setSlotMessage] = useState('');
 
   useEffect(() => {
@@ -145,17 +146,20 @@ export default function TimeSelectionPage() {
     });
   }, [bookings, currentTime, selectedDate, selection]);
   const selectedSlot = slots.find(
-    (slot) => slot.startsAt.toISOString() === selectedStart,
+    (slot) =>
+      slot.startsAt.toISOString() === selectedStart &&
+      slot.box === selectedBox,
   );
 
   function chooseDate(value: string) {
     setSelectedDate(value);
     setSelectedStart(null);
+    setSelectedBox(null);
     setSlotMessage('');
   }
 
   function continueToCheckout() {
-    if (!selection || !selectedStart) {
+    if (!selection || !selectedSlot) {
       return;
     }
 
@@ -177,7 +181,9 @@ export default function TimeSelectionPage() {
       catalog: serviceCatalog,
     });
     const confirmedSlot = latestSlots.find(
-      (slot) => slot.startsAt.toISOString() === selectedStart,
+      (slot) =>
+        slot.startsAt.toISOString() === selectedStart &&
+        slot.box === selectedBox,
     );
 
     setBookings(latestBookings);
@@ -185,8 +191,9 @@ export default function TimeSelectionPage() {
 
     if (!confirmedSlot) {
       setSelectedStart(null);
+      setSelectedBox(null);
       setSlotMessage(
-        'Выбранное время больше недоступно. Пожалуйста, выберите другой слот.',
+        'Выбранное время или бокс больше недоступны. Пожалуйста, выберите другой вариант.',
       );
       return;
     }
@@ -254,7 +261,7 @@ export default function TimeSelectionPage() {
           <p className="time-page__eyebrow">ВЫБОР ВРЕМЕНИ</p>
           <h1 id="time-title">Когда вам удобно?</h1>
           <p>
-            Выберите дату и свободный слот. Бокс назначится автоматически.
+            Выберите дату, время и один из свободных боксов.
           </p>
         </section>
 
@@ -287,7 +294,8 @@ export default function TimeSelectionPage() {
               <div className="time-slots">
                 {slots.map((slot: AvailableSlot) => {
                   const slotId = slot.startsAt.toISOString();
-                  const isSelected = selectedStart === slotId;
+                  const isSelected =
+                    selectedStart === slotId && selectedBox === slot.box;
 
                   return (
                     <button
@@ -295,10 +303,11 @@ export default function TimeSelectionPage() {
                         isSelected ? 'time-slot--selected' : ''
                       }`}
                       type="button"
-                      key={slotId}
+                      key={`${slotId}-${slot.box}`}
                       aria-pressed={isSelected}
                       onClick={() => {
                         setSelectedStart(slotId);
+                        setSelectedBox(slot.box);
                         setSlotMessage('');
                       }}
                     >
@@ -316,7 +325,9 @@ export default function TimeSelectionPage() {
             )}
 
             <p className="time-picker__box-note">
-              По вторникам Бокс 2 закрыт на обслуживание.
+              {selectedDateValue?.getDay() === 2
+                ? 'По вторникам Бокс 2 закрыт на обслуживание и недоступен для выбора. Доступен только Бокс 1.'
+                : 'Выберите Бокс 1 или Бокс 2 из доступных вариантов для выбранного времени.'}
             </p>
 
             {slotMessage && (
